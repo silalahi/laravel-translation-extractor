@@ -2,6 +2,7 @@
 
 namespace Silalahi\TranslationExtractor\Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Test;
 use Silalahi\TranslationExtractor\Tests\TestCase;
 use Illuminate\Support\Facades\File;
 
@@ -10,7 +11,7 @@ class ExtractTranslationsCommandTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        
+
         // Create a temporary views directory for testing
         $viewPath = resource_path('views');
         if (!File::isDirectory($viewPath)) {
@@ -29,7 +30,7 @@ class ExtractTranslationsCommandTest extends TestCase
         parent::tearDown();
     }
 
-    /** @test */
+    #[Test]
     public function it_can_extract_translations_from_views()
     {
         // Create a test view file
@@ -54,7 +55,7 @@ class ExtractTranslationsCommandTest extends TestCase
         File::delete($viewPath);
     }
 
-    /** @test */
+    #[Test]
     public function it_can_extract_translations_for_specific_locale()
     {
         // Create a test view file
@@ -76,7 +77,7 @@ class ExtractTranslationsCommandTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function it_preserves_existing_translations()
     {
         // Create existing translation file
@@ -104,7 +105,7 @@ class ExtractTranslationsCommandTest extends TestCase
         File::delete($viewPath);
     }
 
-    /** @test */
+    #[Test]
     public function it_shows_no_keys_found_message_when_no_translations()
     {
         // Create a test view file without translation keys

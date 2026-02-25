@@ -104,12 +104,16 @@ class TranslationExtractor
      */
     protected function extractFromFunction(string $content, string $function): void
     {
+        $quotedFunction = preg_quote($function, '/');
+
         $patterns = [
-            // __('key') or __("key")
-            "/{$function}\s*\(\s*['\"](.+?)['\"]\s*\)/",
-            // @lang('key') or @lang("key")
-            "/@{$function}\s*\(\s*['\"](.+?)['\"]\s*\)/",
+            // __('key') or __("key") or trans('key')
+            "/{$quotedFunction}\s*\(\s*['\"](.+?)['\"]\s*\)/",
+            // @lang('key') or @trans('key') - Blade directive form (only when function doesn't start with @)
+            str_starts_with($function, '@') ? null : "/@{$quotedFunction}\s*\(\s*['\"](.+?)['\"]\s*\)/",
         ];
+
+        $patterns = array_filter($patterns);
 
         foreach ($patterns as $pattern) {
             preg_match_all($pattern, $content, $matches);

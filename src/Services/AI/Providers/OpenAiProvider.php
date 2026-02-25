@@ -113,10 +113,10 @@ class OpenAiProvider extends AbstractTranslationProvider
             throw new \RuntimeException("Failed to parse OpenAI response as JSON: " . json_last_error_msg());
         }
 
-        // Ensure all original keys are present
+        // Ensure all original keys are present in result
         $result = [];
         foreach ($originalTexts as $key => $originalValue) {
-            $result[$key] = $translated[$originalValue] ?? $translated[$key] ?? '';
+            $result[$key] = $translated[$originalValue] ?? '';
         }
 
         return $result;
