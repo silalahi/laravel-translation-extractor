@@ -2,6 +2,7 @@
 
 namespace Silalahi\TranslationExtractor\Tests\Unit;
 
+use PHPUnit\Framework\Attributes\Test;
 use Silalahi\TranslationExtractor\Tests\TestCase;
 use Silalahi\TranslationExtractor\Services\TranslationExtractor;
 use Illuminate\Filesystem\Filesystem;
@@ -16,12 +17,11 @@ class TranslationExtractorTest extends TestCase
         parent::setUp();
 
         $this->files = new Filesystem();
-        
+
         $config = [
             'locale' => 'id',
-            'file_name' => 'messages.php',
             'paths' => [resource_path('views')],
-            'functions' => ['__', 'trans', '@lang'],
+            'functions' => ['__', 'trans', 'lang'],
             'extensions' => ['php', 'blade.php'],
             'exclude' => ['vendor', 'node_modules'],
             'preserve_existing' => true,
@@ -31,7 +31,7 @@ class TranslationExtractorTest extends TestCase
         $this->extractor = new TranslationExtractor($this->files, $config);
     }
 
-    /** @test */
+    #[Test]
     public function it_calculates_statistics_correctly()
     {
         $translations = [
@@ -49,7 +49,7 @@ class TranslationExtractorTest extends TestCase
         $this->assertEquals(50.0, $stats['percentage']);
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_empty_translations()
     {
         $translations = [];
@@ -62,7 +62,7 @@ class TranslationExtractorTest extends TestCase
         $this->assertEquals(0, $stats['percentage']);
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_fully_translated_content()
     {
         $translations = [
