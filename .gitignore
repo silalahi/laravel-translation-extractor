@@ -8,3 +8,4 @@ Thumbs.db
 *.log
 .php_cs.cache
 .phpunit.cache
+*.bak
